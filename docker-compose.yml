@@ -1,0 +1,11 @@
+services:
+  browser-toolkit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./samples:/app/samples:ro
+    command: ["monitor", "samples/site_monitors.yaml"]

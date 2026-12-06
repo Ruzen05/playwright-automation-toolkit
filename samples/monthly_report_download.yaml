@@ -1,0 +1,28 @@
+kind: download
+name: monthly-finance-report
+description: Sign in to a reporting portal, export the monthly CSV report, and verify SHA-256.
+allowed_extensions:
+  - .csv
+  - .xlsx
+  - .pdf
+filename_prefix: monthly_report
+overwrite: false
+steps:
+  - action: goto
+    url: https://portal.example.com/login
+  - action: fill
+    selector: "#username"
+    value: "${REPORT_PORTAL_USER}"
+  - action: fill
+    selector: "#password"
+    value: "${REPORT_PORTAL_PASS}"
+    secret: true
+  - action: click
+    selector: button[type="submit"]
+  - action: wait_for
+    selector: "#reports-dashboard"
+  - action: select
+    selector: "#report-period"
+    value: last-month
+  - action: expect_download
+    selector: "#export-csv-btn"

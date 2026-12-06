@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  quality-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.12 and sync dependencies
+        run: uv sync --python 3.12
+
+      - name: Check formatting with ruff
+        run: uv run ruff format --check .
+
+      - name: Run ruff linter
+        run: uv run ruff check .
+
+      - name: Run unit and integration test suite
+        run: uv run pytest -v
+
+      - name: Validate sample workflow specs
+        env:
+          REPORT_PORTAL_USER: demo-user
+          REPORT_PORTAL_PASS: demo-pass
+        run: |
+          uv run browser-toolkit validate samples/contact_form.yaml
+          uv run browser-toolkit validate samples/monthly_report_download.yaml
+          uv run browser-toolkit validate samples/site_monitors.yaml

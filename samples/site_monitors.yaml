@@ -1,0 +1,25 @@
+kind: monitor
+name: production-endpoints
+notify: false
+targets:
+  - id: example-home
+    name: Example Homepage
+    url: https://example.com
+    method: GET
+    selector: main, body
+    expected_text: Example Domain
+    ignore_selectors:
+      - ".timestamp"
+      - "#live-clock"
+    sla_ms: 3000
+    use_browser: false
+    screenshot_on_change: false
+
+  - id: status-page
+    name: Public Status Feed
+    url: https://www.iana.org/domains/reserved
+    method: GET
+    expected_text: IANA
+    sla_ms: 5000
+    use_browser: false
+    screenshot_on_change: true

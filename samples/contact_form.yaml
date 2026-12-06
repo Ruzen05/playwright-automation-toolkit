@@ -1,0 +1,34 @@
+kind: form
+name: contact-form-submission
+description: Fill and submit a customer inquiry form with validation and screenshot evidence.
+# Tip: Replace literal strings with ${ENV_VAR} placeholders for sensitive values;
+# values resolved from environment variables are automatically masked in logs and SQLite history.
+steps:
+  - action: goto
+    url: https://httpbin.org/forms/post
+  - action: fill
+    selector: input[name="custname"]
+    value: Ada Lovelace
+  - action: fill
+    selector: input[name="custtel"]
+    value: "+1-555-0100"
+  - action: fill
+    selector: input[name="custemail"]
+    value: ada@example.com
+  - action: check
+    selector: input[name="size"][value="medium"]
+  - action: check
+    selector: input[name="topping"][value="cheese"]
+  - action: fill
+    selector: textarea[name="comments"]
+    value: Automated inquiry submitted via browser-toolkit.
+  - action: screenshot
+    path: contact_form_filled.png
+    full_page: true
+  - action: click
+    selector: button[type="submit"]
+  - action: wait_for
+    selector: pre
+  - action: assert_text
+    selector: pre
+    text: Ada Lovelace
